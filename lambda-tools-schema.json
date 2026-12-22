@@ -1,0 +1,118 @@
+[
+  {
+    "name": "getServices",
+    "description": "Obtiene todos los servicios disponibles para reservar con detalles, duración y precios",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "getEstablishmentsByServices",
+    "description": "Encuentra establecimientos que ofrecen servicios específicos",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "service_ids": {
+          "type": "string",
+          "description": "IDs de servicios separados por comas (ej: 'id1,id2')"
+        }
+      },
+      "required": [
+        "service_ids"
+      ]
+    }
+  },
+  {
+    "name": "getAvailableTimes",
+    "description": "Obtiene las horas disponibles para reservar en una fecha específica",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Fecha en formato ISO 8601 (ej: '2025-12-19T05:00:00.000Z')"
+        },
+        "establishment_id": {
+          "type": "string",
+          "description": "ID del establecimiento"
+        },
+        "total_duration": {
+          "type": "integer",
+          "description": "Duración total en minutos de todos los servicios combinados"
+        },
+        "services": {
+          "type": "string",
+          "description": "IDs de servicios como arreglo JSON (ej: '[\"id1\",\"id2\"]')"
+        }
+      },
+      "required": [
+        "date",
+        "establishment_id",
+        "services",
+        "total_duration"
+      ]
+    }
+  },
+  {
+    "name": "createBooking",
+    "description": "Crea una nueva reserva con información del cliente, servicios y horario",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customer_name": {
+          "type": "string",
+          "description": "Nombre del cliente"
+        },
+        "customer_last_name": {
+          "type": "string",
+          "description": "Apellido del cliente"
+        },
+        "customer_email": {
+          "type": "string",
+          "description": "Email del cliente"
+        },
+        "customer_phone": {
+          "type": "string",
+          "description": "Número de teléfono del cliente"
+        },
+        "customer_phone_code": {
+          "type": "string",
+          "description": "Código de país del teléfono (ej: '+593')"
+        },
+        "establishment_id": {
+          "type": "string",
+          "description": "ID del establecimiento"
+        },
+        "total_duration": {
+          "type": "integer",
+          "description": "Duración total en minutos"
+        },
+        "services_selected": {
+          "type": "string",
+          "description": "Servicios elegidos como arreglo JSON, con _id, name, duration y price"
+        },
+        "establishment_name": {
+          "type": "string",
+          "description": "Nombre del establecimiento"
+        },
+        "schedule_selected": {
+          "type": "string",
+          "description": "Horario elegido como objeto JSON con isoDate en UTC (ej: '{\"isoDate\":\"2026-01-15T16:00:00.000Z\"}')"
+        }
+      },
+      "required": [
+        "customer_name",
+        "customer_last_name",
+        "customer_email",
+        "customer_phone",
+        "customer_phone_code",
+        "services_selected",
+        "establishment_id",
+        "establishment_name",
+        "schedule_selected",
+        "total_duration"
+      ]
+    }
+  }
+]

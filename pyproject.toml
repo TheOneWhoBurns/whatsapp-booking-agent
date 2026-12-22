@@ -1,0 +1,19 @@
+[project]
+name = "whatsapp-booking-agent"
+version = "0.1.0"
+description = "WhatsApp booking agent using AWS Bedrock AgentCore and Strands Agents"
+requires-python = ">=3.11"
+dependencies = [
+    "bedrock-agentcore",
+    "bedrock-agentcore-starter-toolkit",
+    "strands-agents",
+    "requests",
+    "boto3",
+    "tzdata",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
